@@ -29,7 +29,7 @@ const SingelProductPage = async({params}: SingelProductPageProps ) => {
     const product:ProductType = await getData(endpoint);
     
       return (
-      <Container classname='py-10 grid grid-cols-1 md:grid-cols-2 gap-10'>
+      <Container className='py-10 grid grid-cols-1 md:grid-cols-2 gap-10'>
 
         <ProductImages images={product?.images} />
         <div className='flex flex-col gap-4'>

@@ -32,7 +32,7 @@ const AddToCartButton = ({product,className}:{product: ProductType, className?: 
   
 return (
   <>
-  {existingProduct?(
+  {existingProduct ?(
    <div className="flex self-start items-center justify-center gap-2 py-2 mb-2">
     <button onClick={()=>{
       dispatch(decreaseQuantity(product?.id)),toast.success("quantity decrease successfully");

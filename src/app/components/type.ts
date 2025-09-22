@@ -1,7 +1,7 @@
 
 
 export type ProductType = {
-  id: string
+  id: number
   title: string
   discountedPrice: number
   description: string

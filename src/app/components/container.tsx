@@ -2,13 +2,13 @@
 import { twMerge } from 'tailwind-merge';
 interface props {
   children:React.ReactNode,
-  classname?:string; 
+  className?:string; 
  }
 
-const container = ({children, classname}: props)=>{
+const container = ({children, className}: props)=>{
 
   return (
-    <div className={twMerge("max-w-[1140px] mx-auto px-4", classname)}>
+    <div className={twMerge("max-w-[1140px] mx-auto px-4", className)}>
     {children}
     </div>
   );
