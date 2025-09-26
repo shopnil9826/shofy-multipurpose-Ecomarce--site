@@ -41,7 +41,7 @@ type ProductType = {
   sellerInformation?: string;
   returnPolicy: string;
   minimumOrderQuantity: number;
-  
+  quantity:number
 
 };
 export interface Review {
@@ -78,8 +78,8 @@ const Productcard = ({product}: { product: ProductType }) => {
    {product?.discountPercentage}%
 
     </p>
-    </Link> 
-    <Sidebar/>  
+    </Link>
+    <Sidebar product={product} />
 
     <div className='border-t border-t-bordercolor py-2 px-4 flex flex-col justify-between h-40'>
        <div>

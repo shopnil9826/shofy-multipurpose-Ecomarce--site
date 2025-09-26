@@ -12,7 +12,7 @@ import { GrLocation } from 'react-icons/gr'
 const Footer = () => {
   return (
     <div className='bg-lightbg py-10 lg:py-20'>
-      <Container classname='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 '>
+      <Container className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 '>
    
         <div className='flex flex-col gap-5'>
           <Link href={'/'}>

@@ -9,7 +9,7 @@ import { IoChevronDownSharp } from "react-icons/io5";
 const Topheader = () => {
   return (
     <div className='bg-[#010f1c] text-gray-200'>
-    <Container classname='flex items-center justify-between'  >
+    <Container className='flex items-center justify-between'  >
         <p className="w-full md:w-auto text-sm flex items-center justify-center md: justify -normal font-medium py-1"> 
         <CiDeliveryTruck className="text-[#ffb342] text-2xl mr-1"/> Free
      Express shipping on order $570+

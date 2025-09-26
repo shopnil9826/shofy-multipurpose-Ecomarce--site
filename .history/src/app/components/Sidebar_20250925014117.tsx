@@ -1,0 +1,25 @@
+"use client"
+import { Button } from '@headlessui/react'
+import { FiShoppingCart } from 'react-icons/fi'
+import { LuEye } from 'react-icons/lu'
+import { MdFavoriteBorder } from 'react-icons/md'
+
+
+const Sidebar = () => {
+  const f
+  return (
+    <div className='absolute right-2 bottom-44   border flex flex-col text-2xl border-bordercolor bg-white rounded-md overflow-hidden transform translate-x-20 group-hover:translate-x-0  duration-300 z-40'>
+      <Button className="p-2 hover:bg-sky-200 hover:text-sky-600 duration-200">
+        <FiShoppingCart /> 
+      </Button>
+      <Button className="p-2 hover:bg-sky-200 hover:text-sky-600 duration-200">
+      <LuEye/>
+      </Button>
+      <Button className="p-2 hover:bg-sky-200 hover:text-sky-600 duration-200">
+        <MdFavoriteBorder  />
+      </Button>
+    </div>
+  )
+}
+
+export default Sidebar

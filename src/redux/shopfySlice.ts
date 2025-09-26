@@ -13,8 +13,8 @@ const initialState: InitialState = {
   userInfo: null,
 };
 
-export const ShopfySlice = createSlice({
-  name: "shopfy",
+export const ShofySlice = createSlice({
+  name: "shofy",
   initialState,
   reducers: {
     AddToCart: (state, action: PayloadAction<ProductType>) => {
@@ -28,7 +28,7 @@ export const ShopfySlice = createSlice({
       }
     },
 
-    increaseQuantity: (state, action: PayloadAction<string>) => {
+    increaseQuantity: (state, action: PayloadAction<number>) => {
       const existingProduct = state.cart.find(
         (item) => item.id === action.payload
       );
@@ -37,7 +37,7 @@ export const ShopfySlice = createSlice({
       }
     },
 
-    decreaseQuantity: (state, action: PayloadAction<string>) => {
+    decreaseQuantity: (state, action: PayloadAction<number>) => {
       const existingProduct = state.cart.find(
         (item) => item.id === action.payload
       );
@@ -45,10 +45,39 @@ export const ShopfySlice = createSlice({
         existingProduct.quantity! -= 1;
       }
     },
+
+    removeFromcart: (state, action: PayloadAction<number>) => {
+      state.cart = state.cart.filter((item) => item?.id !== action.payload);
+    },
+
+    resetcart: (state) => {
+      state.cart = [];
+    },
+
+// shopfySlice.ts
+addtofavourite: (state, action: PayloadAction<ProductType>) => {
+  const exists = state.favorite.find(item => item.id === action.payload.id);
+  if (exists) {
+    state.favorite = state.favorite.filter(item => item.id !== action.payload.id);
+  } else {
+    state.favorite.push(action.payload);
+  }
+},
+resetfavourite: (state) => {
+  state.favorite = [];
+}
+
   },
 });
 
-export const { AddToCart, increaseQuantity, decreaseQuantity } =
-  ShopfySlice.actions;
+export const {
+  AddToCart,
+  increaseQuantity,
+  decreaseQuantity,
+  removeFromcart,
+  resetcart,
+  addtofavourite,
+  resetfavourite,
+} = ShofySlice.actions;
 
-export default ShopfySlice.reducer;
+export default ShofySlice.reducer;

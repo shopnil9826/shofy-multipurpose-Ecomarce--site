@@ -1,0 +1,80 @@
+import { ProductType } from "@/app/components/type";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+interface InitialState {
+  cart: ProductType[];
+  favorite: ProductType[];
+  userInfo: null;
+}
+
+const initialState: InitialState = {
+  cart: [],
+  favorite: [],
+  userInfo: null,
+};
+
+export const ShofySlice = createSlice({
+  name: "shofy",
+  initialState,
+  reducers: {
+    AddToCart: (state, action: PayloadAction<ProductType>) => {
+      const existingProduct = state.cart.find(
+        (item) => item.id === action.payload.id
+      );
+      if (existingProduct) {
+        existingProduct.quantity! += 1;
+      } else {
+        state.cart.push({ ...action.payload, quantity: 1 });
+      }
+    },
+
+    increaseQuantity: (state, action: PayloadAction<number>) => {
+      const existingProduct = state.cart.find(
+        (item) => item.id === action.payload
+      );
+      if (existingProduct) {
+        existingProduct.quantity! += 1;
+      }
+    },
+
+    decreaseQuantity: (state, action: PayloadAction<number>) => {
+      const existingProduct = state.cart.find(
+        (item) => item.id === action.payload
+      );
+      if (existingProduct && existingProduct.quantity! > 1) {
+        existingProduct.quantity! -= 1;
+      }
+    },
+
+    removeFromcart: (state, action: PayloadAction<number>) => {
+      state.cart = state.cart.filter((item) => item?.id !== action.payload);
+    },
+
+    resetcart: (state) => {
+      state.cart = [];
+    },
+
+// shopfySlice.ts
+addtofavourite: (state, action: PayloadAction<ProductType>) => {
+  const exists = state.favourite.find(item => item.id === action.payload.id);
+  if (exists) {
+    state.favorite = state.favourite.filter(item => item.id !== action.payload.id);
+  } else {
+    state.favourite.push(action.payload);
+  }
+}
+
+  },
+});
+
+export const {
+  AddToCart,
+  increaseQuantity,
+  decreaseQuantity,
+  removeFromcart,
+  resetcart,
+  addtofavourite,
+  resetfavourite,
+} = ShofySlice.actions;
+
+export default ShofySlice.reducer;

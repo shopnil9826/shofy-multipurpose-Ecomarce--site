@@ -24,9 +24,7 @@ export type ProductType = {
   
   images: string[]
   thumbnail: string
-  quantity: number
-  
-  
+  quantity  : number
 }
 
 export interface statetype{

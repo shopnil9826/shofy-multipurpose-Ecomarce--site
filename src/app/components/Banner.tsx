@@ -10,7 +10,7 @@ import { GoArrowRight } from "react-icons/go";
 const Banner = () => {
   return (
     <div className="bg-[#115061] py-20 text-white">
-      <Container classname="flex flex-col gap-5 md:flex-row md:items-center justify-between">
+      <Container className="flex flex-col gap-5 md:flex-row md:items-center justify-between">
         <div className="flex flex-col gap-5 max-w-[500px]">
           <p className="text-base font-semibold">{Bannerdata?.Pricetext}</p>
           <h2 className="text-lg font-bold">{Bannerdata?.title}</h2>

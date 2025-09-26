@@ -10,9 +10,10 @@ import { FaPlus } from 'react-icons/fa6';
 import { useEffect, useState } from 'react';
 
 
+
 const AddToCartButton = ({product,className}:{product: ProductType, className?: string }) => {
    const Cart= useSelector((state: statetype) => state?.shofy?.cart);
-   const [existingProduct,setExistingProduct]=useState<ProductType|null>(null);
+   const [existingProduct,setExistingProduct]=useState<ProductType|undefined>(undefined);
 
    useEffect(()=>{
       const availableProduct=Cart?.find((item)=>item?.id===product?.id);
@@ -37,6 +38,7 @@ return (
     <button onClick={()=>{
       dispatch(decreaseQuantity(product?.id)),toast.success("quantity decrease successfully");
     }}
+    disabled={existingProduct?.quantity! <=1}
     
     className="bg-[#f7f7f7] text-black p-2 border-[1px] border-gray-200 hover:border-skyText rounded-full text-sm hover:bg-white duration-200 cursor-pointer disabled:text-gray-300 disabled:hover:bg-[#f7f7f7]">
       <FaMinus />
@@ -52,7 +54,7 @@ return (
     </div>
     ):(  
     <button onClick={handleAddToCart}className={twMerge('bg-transparent border-sky-600 text-black rounded-full py-1.5 hover:bg-blue-600 hover:text-white duration-200 my-2 ', className)}>
-          Add to Cart
+          <span className='text-sm font-semibold'>Add to cart</span>
       </button>
 )}
   </>

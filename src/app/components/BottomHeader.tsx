@@ -6,7 +6,7 @@ import Container from './container';
 
 const BottomHeader = () => (
   <div className='border-b border-b-gray-400'>
-    <Container classname='flex items-center justify-between py-1'  >
+    <Container className='flex items-center justify-between py-1'  >
         <div className='text-xs md:text-sm font-medium flex items-center  gap-2   md:gap-5'>
       {navigation?.map((item) => (
         <Link key={item?.title} href={item?.href} className='hover:text-blue-500 transition-all duration-300'>
